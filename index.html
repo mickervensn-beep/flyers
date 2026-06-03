@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mickervens Tech - Flyer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #131c2e;
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px 10px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #0f172a, #070a12);
+            border: 2px solid rgba(0, 242, 254, 0.3);
+            border-radius: 20px;
+            padding: 40px 20px;
+            box-shadow: 0 0 35px rgba(0, 242, 254, 0.15);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.6rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .intro {
+            text-align: center;
+            background: rgba(0, 242, 254, 0.05);
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: 4px 12px 12px 4px;
+            margin-bottom: 35px;
+            font-size: 1rem;
+        }
+
+        /* Grid Sèvis yo */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        @media(min-width: 550px) {
+            .services-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .card-header i {
+            font-size: 1.6rem;
+            color: var(--primary);
+        }
+
+        .card-header h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* OS Icons espesyal */
+        .os-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            font-size: 1.3rem;
+        }
+        .os-icons .fa-windows { color: #0078d4; }
+        .os-icons .fa-linux { color: #f8b739; }
+
+        .note {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+
+        .note strong {
+            color: #00ff88;
+        }
+
+        /* Seksyon Kontak */
+        .contact-section {
+            background: #090d16;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .contact-section h4 {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            border: none;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: #fff;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .call-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: #000;
+        }
+        .call-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+        }
+
+        .mail-btn {
+            background: #ea4335;
+            color: #fff;
+        }
+        .mail-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(234, 67, 53, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Mickervens Tech</h1>
+            <p>Sèvis rapid, garanti, ak pwofesyonèl!</p>
+        </div>
+
+        <div class="intro">
+            💻 Pwoblèm Laptop oswa Telefòn? Rekipere done pèdi? Solisyon an nan men ou!
+        </div>
+
+        <div class="services-grid">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fa-solid fa-database"></i>
+                    <h3>Récupération Données</h3>
+                </div>
+                <p>Rekipere foto, videyo, dokiman ak fichye enpòtan sou disk di (HDD/SSD) ki gen pwoblèm oswa ki te efase.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <h3>Installation OS</h3>
+                </div>
+                <p>Enstalasyon pwòp Windows 10/11 oswa Linux. Nou mete tout chofè (drivers) ak lojisyèl debaz ou bezwen yo nèt.</p>
+                <div class="os-icons">
+                    <i class="fa-brands fa-windows"></i>
+                    <i class="fa-brands fa-linux"></i>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    <h3>Changement Pièces</h3>
+                </div>
+                <p>Ranplase ekran kase, klavye, batri, oswa booste memwa RAM ak disk kase'w la byen rapid.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <h3>Flashage & Firmware</h3>
+                </div>
+                <p>Mete sistèm ajou, flashage firmware, ak konfigirasyon sekirite avanse pou laptop ak telefòn selilè.</p>
+            </div>
+
+            <div class="card" style="grid-column: 1 / -1;">
+                <div class="card-header">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <h3>Maintenance & Boost</h3>
+                </div>
+                <p>Netwayaj pousyè anndan, chanje pat tèmik, ak netwaye sistèm nan pou l kouri 2 fwa pi vit.</p>
+            </div>
+        </div>
+
+        <div class="note">
+            📢 <strong>Diagnostic la GRATIS si ou fè reparasyon an lakay nou!</strong> <br>
+            📍 Zòn: San Isidro Labrador, Santo Domingo.
+        </div>
+
+        <div class="contact-section">
+            <h4>KONTAKTE M KOU LYE A</h4>
+            <div class="btn-container">
+                <a href="https://wa.me/50947800652?text=Bonjou%20Mickervens,%20mwen%20bezwen%20yon%20sèvis%20teknik." target="_blank" class="contact-btn whatsapp-btn">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp Mwen
+                </a>
+                
+                <a href="tel:+50947800652" class="contact-btn call-btn">
+                    <i class="fa-solid fa-phone"></i> Fè Yon Apèl
+                </a>
+
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mickervensn@gmail.com&su=Demande%20de%20service%20technique" target="_blank" class="contact-btn mail-btn">
+                    <i class="fa-solid fa-envelope"></i> Ekri m sou Gmail
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
