@@ -47,15 +47,24 @@
             margin-bottom: 35px;
         }
 
-        .header h1 {
+     .header h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 2.6rem;
+            font-size: 2.5rem;
             background: linear-gradient(to right, var(--primary), var(--secondary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             font-weight: 800;
+            word-wrap: break-word;
+        }
+
+        /* Si ekran an pi piti pase 450px (tankou sou telefòn) */
+        @media(max-width: 450px) {
+            .header h1 {
+                font-size: 1.8rem;
+                letter-spacing: 0.5px;
+            }
         }
 
         .header p {
